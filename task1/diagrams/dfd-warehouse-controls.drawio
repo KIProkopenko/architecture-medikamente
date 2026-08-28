@@ -1,0 +1,46 @@
+<mxfile host="Electron">
+  <diagram name="DFD Warehouse TO-BE" id="wh_to_be">
+    <mxGraphModel dx="1586" dy="993" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" parent="1" style="shape=note;whiteSpace=wrap;html=0;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=14;" value="DFD: Склад — TO-BE" vertex="1">
+          <mxGeometry height="50" width="1500" x="50" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="w" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="Сотрудник склада" vertex="1">
+          <mxGeometry height="100" width="140" x="10" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="s" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="Поставщик" vertex="1">
+          <mxGeometry height="100" width="140" x="660" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="1С клиент-сервер [RBAC]" vertex="1">
+          <mxGeometry height="100" width="240" x="300" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="API-интеграция [OAuth2]" vertex="1">
+          <mxGeometry height="100" width="180" x="640" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="1С:Бухгалтерия" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="siem" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=15;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="SIEM + аудит" vertex="1">
+          <mxGeometry height="80" width="200" x="320" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="w" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="d1" value="Роли и разграничение">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="s" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="api" value="ЭДО / защищённый канал">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="api" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="d1" value="API-интеграция">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="d1" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="d2" value="API вместо OLE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="d1" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;dashed=1;" target="siem" value="Аудит">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,40 @@
+<mxfile host="Electron">
+  <diagram name="DFD Email AS-IS" id="mail_as_is">
+    <mxGraphModel dx="3186" dy="993" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" parent="1" style="shape=note;whiteSpace=wrap;html=0;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=14;" value="DFD: Почтовый обмен — AS-IS (канал утечки!)" vertex="1">
+          <mxGeometry height="50" width="1500" x="50" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="Сотрудник" vertex="1">
+          <mxGeometry height="100" width="140" x="-40" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ex" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;" value="Exchange Mail Server (без DLP)" vertex="1">
+          <mxGeometry height="100" width="220" x="300" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="Внутренний получатель" vertex="1">
+          <mxGeometry height="100" width="140" x="670" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ext" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="Внешний получатель (риск утечки!)" vertex="1">
+          <mxGeometry height="100" width="160" x="570" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="fs" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="Файловый сервер" vertex="1">
+          <mxGeometry height="80" width="160" x="80" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="u1" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="ex" value="Письмо с пациентскими файлами">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="ex" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="u2" value="Внутренняя доставка">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="ex" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#b85450;dashed=1;" target="ext" value="Внешняя доставка (утечка!)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="fs" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;dashed=1;" target="ex" value="Вложение / ссылка">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
