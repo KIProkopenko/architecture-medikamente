@@ -1,0 +1,82 @@
+<mxfile host="Electron">
+  <diagram name="C4 System Context - MVP" id="c4_context_mvp">
+    <mxGraphModel dx="1797" dy="1125" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1" value="System Context Diagram: МИС «Медикаменте» (MVP)" vertex="1">
+          <mxGeometry height="40" width="800" x="400" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_mis" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;strokeColor=#0D5091;fontColor=#ffffff;fontSize=14;fontStyle=1;verticalAlign=middle;" value="&#xa;&#xa;МИС «Медикаменте»&#xa;&#xa;[Software System]&#xa;&#xa;Единая платформа для записи, управления мед. данными, биллинга и аналитики (152-ФЗ, Privacy by Design)" vertex="1">
+          <mxGeometry height="360" width="400" x="600" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="p_patient" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Пациент&#xa;&#xa;[Person]&#xa;&#xa;Записывается на приём, управляет согласиями, просматривает анализы" vertex="1">
+          <mxGeometry height="210" width="210" x="70" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p_doctor" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Врач&#xa;&#xa;[Person]&#xa;&#xa;Просматривает расписание, медкарты, назначает анализы" vertex="1">
+          <mxGeometry height="200" width="210" x="100" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="p_reception" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Администратор ресепшена&#xa;&#xa;[Person]&#xa;&#xa;Регистрирует пациентов, управляет записями, напоминает о приёме" vertex="1">
+          <mxGeometry height="200" width="220" x="60" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="p_cashier" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Кассир / Бухгалтер&#xa;&#xa;[Person]&#xa;&#xa;Принимает платежи, формирует отчётность" vertex="1">
+          <mxGeometry height="160" width="180" x="100" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="p_analyst" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Аналитик данных&#xa;&#xa;[Person]&#xa;&#xa;Строит BI-отчёты на основе обезличенных витрин" vertex="1">
+          <mxGeometry height="160" width="180" x="1320" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p_dpo" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;DPO / Безопасник&#xa;&#xa;[Person]&#xa;&#xa;Мониторит аудит доступа, управляет политиками тегирования" vertex="1">
+          <mxGeometry height="200" width="190" x="1320" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_lab" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Медицинская лаборатория&#xa;&#xa;[Software System]&#xa;&#xa;Внешняя система. Обмен результатами по FHIR API" vertex="1">
+          <mxGeometry height="160" width="180" x="1320" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_pay" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Платёжный шлюз&#xa;&#xa;[Software System]&#xa;&#xa;Эквайер. Токенизация карт" vertex="1">
+          <mxGeometry height="120" width="220" x="690" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_notif" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Провайдер уведомлений&#xa;&#xa;[Software System]&#xa;&#xa;SMS / Email / Push" vertex="1">
+          <mxGeometry height="120" width="180" x="1320" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_idp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Identity Provider&#xa;&#xa;[Software System]&#xa;&#xa;Keycloak / AD (SSO, MFA)" vertex="1">
+          <mxGeometry height="120" width="220" x="690" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_tax" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;ОФД / ФНС&#xa;&#xa;[Software System]&#xa;&#xa;Фискальные чеки" vertex="1">
+          <mxGeometry height="120" width="180" x="390" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="p_patient" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="sys_mis" value="Запись на приём, управление согласиями [HTTPS/Mobile]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="p_doctor" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="sys_mis" value="Просмотр расписания и медкарт [HTTPS/Web]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="p_reception" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="sys_mis" value="Управление записями [HTTPS/Web]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="p_cashier" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="sys_mis" value="Приём оплаты [HTTPS/Web]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="p_analyst" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="sys_mis" value="Запросы к обезличенным витринам [HTTPS/BI]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="p_dpo" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="sys_mis" value="Аудит доступов, политики [HTTPS/Web]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="sys_mis" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;startArrow=classic;startFill=1;" target="ext_lab" value="Запрос и получение результатов [FHIR API / mTLS]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="sys_mis" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;startArrow=classic;startFill=1;" target="ext_pay" value="Инициация платежа, статус [REST API / TLS]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="sys_mis" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="ext_notif" value="Отправка напоминаний [REST API]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="sys_mis" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;startArrow=classic;startFill=1;" target="ext_idp" value="Аутентификация, SSO [OIDC]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="sys_mis" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="ext_tax" value="Фискальные чеки [API]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

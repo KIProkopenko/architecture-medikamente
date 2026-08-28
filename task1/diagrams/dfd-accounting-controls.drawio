@@ -1,0 +1,40 @@
+<mxfile host="Electron">
+  <diagram name="DFD Accounting TO-BE" id="acc_to_be">
+    <mxGraphModel dx="3186" dy="993" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" parent="1" style="shape=note;whiteSpace=wrap;html=0;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=14;" value="DFD: Бухгалтерия — TO-BE" vertex="1">
+          <mxGeometry height="50" width="1500" x="50" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="Сотрудник" vertex="1">
+          <mxGeometry height="100" width="140" x="-10" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="hr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="HR Service [TLS, RBAC]" vertex="1">
+          <mxGeometry height="100" width="180" x="200" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="acc" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="1С ЗУП клиент-сервер [шифрование]" vertex="1">
+          <mxGeometry height="100" width="260" x="420" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ext" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" value="Банк, ФНС, СФР [подписанные выгрузки]" vertex="1">
+          <mxGeometry height="100" width="240" x="820" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="siem" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=15;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="SIEM + аудит операций" vertex="1">
+          <mxGeometry height="80" width="220" x="440" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="e" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="hr" value="Защищённый портал">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="hr" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="acc" value="TLS, RBAC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="acc" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="ext" value="Подписанные выгрузки">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="acc" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;dashed=1;" target="siem" value="Логи операций">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

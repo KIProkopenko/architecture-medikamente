@@ -1,0 +1,46 @@
+<mxfile host="Electron">
+  <diagram name="DFD Email TO-BE" id="mail_to_be">
+    <mxGraphModel dx="3186" dy="993" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" parent="1" style="shape=note;whiteSpace=wrap;html=0;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=14;" value="DFD: Почтовый обмен — TO-BE (с DLP)" vertex="1">
+          <mxGeometry height="50" width="1500" x="50" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="Сотрудник" vertex="1">
+          <mxGeometry height="100" width="140" x="-20" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="ex" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="Exchange + DLP [классификация]" vertex="1">
+          <mxGeometry height="100" width="220" x="290" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="dlp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" value="DLP Engine [проверка тегов]" vertex="1">
+          <mxGeometry height="100" width="200" x="610" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="Внутренний получатель" vertex="1">
+          <mxGeometry height="100" width="160" x="630" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ext" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="Внешний получатель" vertex="1">
+          <mxGeometry height="100" width="160" x="950" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="siem" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=15;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="SIEM + алертинг" vertex="1">
+          <mxGeometry height="80" width="200" x="610" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="u1" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="ex" value="Письмо с классификацией">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="ex" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="dlp" value="Проверка тегов">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="dlp" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="u2" value="OK — без конф. тегов">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="dlp" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#b85450;dashed=1;" target="ext" value="Блокировка / шифрование">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="dlp" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;dashed=1;" target="siem" value="Инциденты и логи">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

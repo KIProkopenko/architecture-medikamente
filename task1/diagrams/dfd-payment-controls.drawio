@@ -1,0 +1,58 @@
+<mxfile host="Electron">
+  <diagram name="DFD Payment TO-BE" id="pay_to_be">
+    <mxGraphModel dx="1586" dy="993" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" parent="1" style="shape=note;whiteSpace=wrap;html=0;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=14;" value="DFD: Приём оплаты — TO-BE" vertex="1">
+          <mxGeometry height="50" width="1500" x="50" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="Пациент" vertex="1">
+          <mxGeometry height="100" width="140" x="230" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="pgw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="Payment Gateway [PCI DSS, токенизация]" vertex="1">
+          <mxGeometry height="100" width="180" x="430" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="bank" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="Банк / эквайер" vertex="1">
+          <mxGeometry height="100" width="160" x="440" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="pay" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="Payment Service [mTLS]" vertex="1">
+          <mxGeometry height="100" width="180" x="770" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="bus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="Integration Bus [OAuth2]" vertex="1">
+          <mxGeometry height="100" width="180" x="1070" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="acc" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="1С клиент-сервер [RBAC]" vertex="1">
+          <mxGeometry height="100" width="220" x="1460" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="kkm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="ККМ [защищённый канал]" vertex="1">
+          <mxGeometry height="80" width="160" x="1080" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="siem" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=15;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="SIEM + сверка" vertex="1">
+          <mxGeometry height="80" width="180" x="770" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="p1" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="pgw" value="TLS 1.3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="pgw" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="bank" value="Токенизированные данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="bank" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="pay" value="Статус без реквизитов">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="pay" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="bus" value="schema validation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="bus" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="acc" value="Разнесение в учёте">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" edge="1" parent="1" source="kkm" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;" target="bus" value="Фискальные данные mTLS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" edge="1" parent="1" source="pay" style="endArrow=classic;html=1;rounded=0;fontSize=10;strokeColor=#333333;dashed=1;" target="siem" value="Аудит и сверка">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

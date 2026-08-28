@@ -1,0 +1,123 @@
+<mxfile host="Electron">
+  <diagram name="C4 Container - MVP" id="c4_container_mvp">
+    <mxGraphModel dx="1685" dy="1055" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#438DD5;strokeWidth=2;dashed=1;fontSize=16;fontStyle=1;verticalAlign=top;fontColor=#438DD5;arcSize=10;" value="МИС «Медикаменте» [Software System] - MVP" vertex="1">
+          <mxGeometry height="1000" width="1150" x="350" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p_patient" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Пациент&#xa;[Person]" vertex="1">
+          <mxGeometry height="140" width="160" x="70" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p_staff" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Сотрудник&#xa;(Врач / Ресепшен)&#xa;[Person]" vertex="1">
+          <mxGeometry height="140" width="160" x="80" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="p_dpo" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;DPO / Безопасник&#xa;[Person]" vertex="1">
+          <mxGeometry height="140" width="160" x="1310" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_idp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Identity Provider&#xa;[External System]&#xa;Keycloak / AD" vertex="1">
+          <mxGeometry height="120" width="160" x="80" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_lab" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Лаборатория&#xa;[External System]&#xa;FHIR API" vertex="1">
+          <mxGeometry height="120" width="180" x="1560" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="c_app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6CA4;fontColor=#ffffff;fontSize=12;fontStyle=0;" value="&#xa;Мобильное приложение / ЛК&#xa;[Container: React Native]&#xa;Позволяет пациенту записываться и смотреть анализы" vertex="1">
+          <mxGeometry height="120" width="240" x="380" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c_web" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6CA4;fontColor=#ffffff;fontSize=12;fontStyle=0;" value="&#xa;Веб-портал сотрудников&#xa;[Container: React]&#xa;АРМ Врача и Ресепшена" vertex="1">
+          <mxGeometry height="120" width="240" x="380" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="c_gw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D79B00;strokeColor=#9A7300;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Privacy API Gateway&#xa;[Container: Kong + OPA]&#xa;Маршрутизация, Rate Limit, Masking PII" vertex="1">
+          <mxGeometry height="140" width="220" x="700" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="c_consent" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D79B00;strokeColor=#9A7300;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Consent Management&#xa;[Container: Java/Spring]&#xa;Управление согласиями (152-ФЗ)" vertex="1">
+          <mxGeometry height="120" width="220" x="700" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="c_appt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6CA4;fontColor=#ffffff;fontSize=12;fontStyle=0;" value="&#xa;Appointment Service&#xa;[Container: Java/Spring]&#xa;Запись к врачу, расписание" vertex="1">
+          <mxGeometry height="120" width="220" x="1000" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c_patient" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6CA4;fontColor=#ffffff;fontSize=12;fontStyle=0;" value="&#xa;Patient Core Service&#xa;[Container: Java/Spring]&#xa;Профиль, Медкарта, Анализы" vertex="1">
+          <mxGeometry height="120" width="220" x="1000" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="c_db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#438DD5;strokeColor=#2E6CA4;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Operational DB&#xa;[Container: PostgreSQL]&#xa;RLS, pgcrypto, PII данные" vertex="1">
+          <mxGeometry height="140" width="180" x="1300" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="c_vault" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#D79B00;strokeColor=#9A7300;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;HashiCorp Vault&#xa;[Container: Secrets &amp; KMS]&#xa;Ключи шифрования, Mapping Table" vertex="1">
+          <mxGeometry height="120" width="220" x="700" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="analytics_boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#82B366;strokeWidth=2;dashed=1;fontSize=14;fontStyle=1;verticalAlign=top;fontColor=#82B366;" value="Analytics Layer (Data Platform)" vertex="1">
+          <mxGeometry height="260" width="840" x="380" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cdc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#82B366;strokeColor=#5E8048;fontColor=#ffffff;fontSize=12;fontStyle=0;" value="&#xa;Pseudonymizer / CDC&#xa;[Container: Debezium + Python]&#xa;Обезличивание PII на лету" vertex="1">
+          <mxGeometry height="120" width="200" x="420" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="c_s3" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#82B366;strokeColor=#5E8048;fontColor=#ffffff;fontSize=12;fontStyle=0;" value="&#xa;Raw Storage&#xa;[Container: S3 / MinIO]&#xa;Зашифрованные слепки" vertex="1">
+          <mxGeometry height="120" width="160" x="790" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ch" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#82B366;strokeColor=#5E8048;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Trusted Data Mart&#xa;[Container: ClickHouse]&#xa;BI/ML витрина (без PII)" vertex="1">
+          <mxGeometry height="120" width="180" x="960" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="c_audit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D79B00;strokeColor=#9A7300;fontColor=#ffffff;fontSize=12;fontStyle=1;" value="&#xa;Audit &amp; SIEM Hub&#xa;[Container: Kafka + Elastic]&#xa;Immutable логи доступа к PII" vertex="1">
+          <mxGeometry height="120" width="180" x="1300" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="p_patient" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="c_app" value="HTTPS / JWT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="p_staff" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="c_web" value="HTTPS / JWT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="c_app" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="c_gw" value="REST / JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="c_web" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="c_gw" value="REST / JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="c_gw" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="c_consent" value="gRPC / Проверка Consent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="c_gw" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="c_appt" value="gRPC / Route">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="c_gw" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="c_patient" value="gRPC / Route">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="c_appt" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="c_db" value="JDBC / TLS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="c_patient" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="c_db" value="JDBC / TLS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="c_patient" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="ext_lab" value="mTLS / FHIR">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="c_db" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#82B366;strokeWidth=2;" target="c_cdc" value="CDC (WAL)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1390" y="750" />
+              <mxPoint x="520" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="c_cdc" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#82B366;strokeWidth=2;" target="c_s3" value="Save Raw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="c_cdc" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#82B366;strokeWidth=2;" target="c_ch" value="ETL (Pseudo)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="c_cdc" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=1;dashed=1;" target="c_vault" value="Get Keys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="c_patient" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#D79B00;strokeWidth=2;dashed=1;" target="c_audit" value="Async Logs (Access PII)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="c_audit" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=2;" target="p_dpo" value="Алерты и дашборды">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="c_gw" style="endArrow=classic;html=1;rounded=0;fontSize=11;strokeColor=#333333;strokeWidth=1;dashed=1;" target="ext_idp" value="OIDC / SAML">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
